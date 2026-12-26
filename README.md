@@ -18,7 +18,7 @@ curl -X POST https://slfguardian.com/v1/keys \
   -d '{}'
 ```
 
-For payment-per-call, pass an x402-enabled `paymentFetch` instead of an API key. Key selection order is `options.apiKey`, `SLF_API_KEY`, `SLF_GUARDIAN_API_KEY`, `paymentFetch`, then one lazily-created free key cached by the process. No key at all works too: the client creates the free no-signup key on first use. The hosted MCP server at `https://mcp.slfguardian.com/mcp` also answers keyless with a limit of 50 calls per IP per day.
+An optional `paymentFetch` can be passed instead of an API key. Key selection order is `options.apiKey`, `SLF_API_KEY`, `SLF_GUARDIAN_API_KEY`, `paymentFetch`, then one lazily-created free key cached by the process. No key at all works too: the client creates the free no-signup key on first use. The hosted MCP server at `https://mcp.slfguardian.com/mcp` also answers keyless with a limit of 50 calls per IP per day.
 
 ## Agent example
 
@@ -52,7 +52,7 @@ The model needs `OPENAI_API_KEY`; the tools use `SLF_API_KEY` unless configured 
 | `check_mcp_server` | MCP server manifest check | $0.01 |
 | `check_data_leak` | data leak check before sending | $0.01 |
 
-Prices are x402 pay-per-call prices in USDC on Base for successful paid calls. Free API keys include 500 checks per month; monthly card plans via Polar are Starter ($9/month, 2,000 checks — [subscribe](https://buy.polar.sh/polar_cl_HrAM4nYxKI1GIO4cCxioS6yPQVaPfHAQ2UNGB4P5xaC)) and Team ($19/month, 10,000 checks — [subscribe](https://buy.polar.sh/polar_cl_nvGicOsZUjkHvuWJ5ZRe5IHUa8XXsosIMmpL713ZAEc)), or extra checks at 0.01 USD each prepaid. One key can be used with the Security API, MCP server and [Package Guard](https://slfguardian.com/package-guard). Each product has its own monthly quota of checks. See [API plans and limits](https://slfguardian.com/api).
+Free API keys include 500 checks per month; monthly card plans via Polar are Starter ($9/month, 2,000 checks — [subscribe](https://buy.polar.sh/polar_cl_HrAM4nYxKI1GIO4cCxioS6yPQVaPfHAQ2UNGB4P5xaC)) and Team ($19/month, 10,000 checks — [subscribe](https://buy.polar.sh/polar_cl_nvGicOsZUjkHvuWJ5ZRe5IHUa8XXsosIMmpL713ZAEc)), or extra checks at 0.01 USD each prepaid. One key can be used with the Security API, MCP server and [Package Guard](https://slfguardian.com/package-guard). Each product has its own monthly quota of checks. See [API plans and limits](https://slfguardian.com/api).
 
 ## Individual tools
 
